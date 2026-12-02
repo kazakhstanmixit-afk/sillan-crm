@@ -213,14 +213,14 @@ export default function PlanPage() {
                           <div className="relative">
                             <Button size="sm" variant="ghost" aria-label="Ещё действия" onClick={() => setMenu(menu === v.id ? null : v.id)}><MoreHorizontal className="size-4" /></Button>
                             {menu === v.id && (
-                              <div className="absolute right-0 z-20 mt-1 w-52 rounded-md border border-slate-200 bg-white py-1 text-sm shadow-lg" onMouseLeave={() => setMenu(null)}>
+                              <div className="absolute right-0 z-30 mt-1 w-56 rounded-md border border-slate-200 bg-white py-1 text-sm shadow-lg" onMouseLeave={() => setMenu(null)}>
                                 {isPlanned && <MenuItem icon={<Pencil className="size-3.5" />} onClick={() => { setEditFor(v); setMenu(null) }}>Цель и подготовка</MenuItem>}
                                 {isPlanned && <MenuItem icon={<CalendarX className="size-3.5" />} onClick={() => { setStatusFor({ v, action: 'rescheduled' }); setMenu(null) }}>Перенести</MenuItem>}
                                 {isPlanned && <MenuItem onClick={() => { setStatusFor({ v, action: 'failed' }); setMenu(null) }}>Не состоялся</MenuItem>}
+                                <MenuItem danger icon={<Trash2 className="size-3.5" />} onClick={() => { setDeleting(v); setMenu(null) }}>Точки нет — удалить из базы</MenuItem>
                                 {isPlanned && <MenuItem onClick={() => { setStatusFor({ v, action: 'cancelled' }); setMenu(null) }}>Отменить</MenuItem>}
                                 {(v.status === 'cancelled' || v.status === 'failed') && <MenuItem onClick={() => { setStatusFor({ v, action: 'planned' }); setMenu(null) }}>Вернуть в план</MenuItem>}
                                 {isPlanned && !v.result && <MenuItem danger icon={<Trash2 className="size-3.5" />} onClick={() => { setRemoving(v); setMenu(null) }}>Убрать из плана</MenuItem>}
-                                {(perms.archive || v.location?.manager_id === session!.user.id) && <MenuItem danger icon={<Trash2 className="size-3.5" />} onClick={() => { setDeleting(v); setMenu(null) }}>Удалить точку из базы</MenuItem>}
                               </div>
                             )}
                           </div>
